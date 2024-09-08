@@ -49,11 +49,11 @@ export class CategoriesComponent implements OnInit{
     
   }
 
-  public onEdit(categoryId: number): void {
+  public onEdit(categoryId: string): void {
     this.router.navigate(['maintainer/categories/update', categoryId]);
   }
 
-  public onToggle(categoryId: number): void {
+  public onToggle(categoryId: string): void {
     this.categoryService.toggleCategory(categoryId.toString()).subscribe({
       next: (response) => {
         if (!response.success) {
