@@ -332,6 +332,9 @@ namespace Infrastructure.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<int>("MenuOrder")
+                        .HasColumnType("int");
+
                     b.HasKey("MenuId");
 
                     b.HasIndex("MenuName")
@@ -779,11 +782,22 @@ namespace Infrastructure.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<int>("SubMenuOrder")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SubMenuSlug")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.HasKey("SubMenuId");
 
                     b.HasIndex("MenuId");
 
                     b.HasIndex("SubMenuName")
+                        .IsUnique();
+
+                    b.HasIndex("SubMenuSlug")
                         .IsUnique();
 
                     b.ToTable("SubMenus");
